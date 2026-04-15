@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monika Kumari Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #020617;
+      color: white;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(2, 6, 23, 0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+    }
+
+    .logo p {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      background: #6366f1;
+      color: white;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #020617, #0f172a, #312e81);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: #c7d2fe;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 span {
+      color: #a5b4fc;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 18px;
+      max-width: 650px;
+    }
+
+    .info-tags,
+    .button-group,
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .tag,
+    .filter-buttons button {
+      background: rgba(255,255,255,0.06);
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .btn:hover,
+    .card:hover,
+    .small-card:hover,
+    .contact-box:hover,
+    .cert-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-box,
+    .about-box,
+    .contact-area {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .stats-grid,
+    .education-grid,
+    .skills-grid,
+    .projects-grid,
+    .cert-grid,
+    .contact-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .education-grid,
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-grid,
+    .cert-grid,
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section-title {
+      margin-bottom: 30px;
+    }
+
+    .section-title p {
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin-top: 8px;
+    }
+
+    .card,
+    .small-card,
+    .cert-card,
+    .contact-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 24px;
+      transition: 0.3s;
+    }
+
+    .small-card p,
+    .card p,
+    .cert-card p,
+    .contact-box p,
+    .project-tech,
+    .muted {
+      color: #cbd5e1;
+    }
+
+    .year,
+    .category-badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.15);
+      color: #c7d2fe;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .skill-tags span {
+      background: #0f172a;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+
+    .project-list {
+      margin-top: 18px;
+      padding-left: 18px;
+      color: #e2e8f0;
+    }
+
+    .project-list li {
+      margin-bottom: 10px;
+    }
+
+    .contact-area {
+      background: linear-gradient(90deg, rgba(99,102,241,0.2), rgba(30,41,59,0.9));
+    }
+
+    .linkedin-link {
+      color: #c7d2fe;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .education-grid,
+      .projects-grid,
+      .skills-grid,
+      .cert-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h2 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-wrap">
+      <div class="logo">
+        <h1>Monika Kumari</h1>
+        <p>Personal Portfolio</p>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-target="home">Home</button>
+        <button class="nav-btn" data-target="about">About</button>
+        <button class="nav-btn" data-target="education">Education</button>
+        <button class="nav-btn" data-target="skills">Skills</button>
+        <button class="nav-btn" data-target="projects">Projects</button>
+        <button class="nav-btn" data-target="certifications">Certificates</button>
+        <button class="nav-btn" data-target="contact">Contact</button>
+      </div>
+    </div>
+  </nav>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">MCA Student • Aspiring IT Professional</div>
+        <h2>Hi, I’m <span>Monika Kumari</span></h2>
+        <p>
+          I want to join a dynamic and professional work environment where I can
+          grow my career as an IT professional and contribute through my technical skills.
+        </p>
+        <div class="info-tags">
+          <div class="tag">Greater Noida, Delhi</div>
+          <div class="tag">+91-6207949498</div>
+          <div class="tag">monikakumari16092002@gmail.com</div>
+        </div>
+        <div class="button-group">
+          <a href="mailto:monikakumari16092002@gmail.com" class="btn btn-primary">Contact Me</a>
+          <button class="btn btn-secondary" onclick="scrollToSection('projects')">View Projects</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <p>About</p>
+        <h2>Professional Summary</h2>
+      </div>
+      <div class="about-box">
+        <p>
+       I am an MCA student with a strong background in computer applications and a keen interest in technology and software development. I have hands-on experience in programming, web development, database management, and software tools. I enjoy building practical and user-friendly solutions to real-world problems.
+
+I have worked on projects like attendance systems, salary prediction models, and student registration platforms. These projects have improved my problem-solving skills and technical knowledge. I am always eager to learn new technologies and enhance my skills.
+
+My goal is to grow as an IT professional, contribute to meaningful projects, and work in a dynamic environment that supports learning and innovation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-title">
+        <p>Education</p>
+        <h2>Academic Journey</h2>
+      </div>
+      <div class="education-grid">
+        <div class="card">
+          <h3>Master of Computer Application</h3>
+          <p>Noida International University, Greater Noida</p>
+          <div class="year">2024 – 2026</div>
+          <p style="margin-top: 12px;">Pursuing • Greater Noida, Delhi</p>
+        </div>
+        <div class="card">
+          <h3>Bachelor of Computer Application</h3>
+          <p>Veer Kunwar Singh University</p>
+          <div class="year">2020 – 2024</div>
+          <p style="margin-top: 12px;">Percentage: 76 • Ara, Bihar</p>
+        </div>
+        <div class="card">
+          <h3>Intermediate</h3>
+          <p>T.S.I College</p>
+          <div class="year">2020</div>
+          <p style="margin-top: 12px;">Ara, Bihar</p>
+        </div>
+        <div class="card">
+          <h3>Matriculation</h3>
+          <p>M.D.J Pub School</p>
+          <div class="year">2017</div>
+          <p style="margin-top: 12px;">CGPA: 9.8 • Ara, Bihar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <p>Skills</p>
+        <h2>Technical Expertise</h2>
+      </div>
+
+      <div class="filter-buttons">
+        <button onclick="filterSkills('All')">All</button>
+        <button onclick="filterSkills('Core')">Core</button>
+        <button onclick="filterSkills('Frontend')">Frontend</button>
+        <button onclick="filterSkills('Backend')">Backend</button>
+        <button onclick="filterSkills('Tools')">Tools</button>
+      </div>
+
+      <div class="skills-grid" id="skillsContainer"></div>
+    </div>
+  </section>
+  <section id="projects">
+  <div class="container">
+    <div class="section-title">
+      <p>Projects</p>
+      <h2>Featured Work</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="card">
+        <h3>Face Recognition Based Attendance System</h3>
+        <p class="project-tech">Python, Face Recognition, OpenCV, Tkinter</p>
+        <div class="year">2023</div>
+        <ul class="project-list">
+          <li>Adds subject and teacher details, then starts attendance marking automatically.</li>
+          <li>Helps schools and colleges reduce manual attendance and proxy attendance issues.</li>
+          <li>
+            Deployment:
+            <a href="#" target="_blank" style="color: #a5b4fc;">Click Here</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Model Based Salary Prediction</h3>
+        <p class="project-tech">Python, NumPy, Pandas, Matplotlib, Machine Learning</p>
+        <div class="year">2024</div>
+        <ul class="project-list">
+          <li>Built a simple regression model to predict employee salary based on experience.</li>
+          <li>Useful for organizations to estimate salary fairly using experience data.</li>
+          <li>
+            Deployment:
+            <a href="#" target="_blank" style="color: #a5b4fc;">Click Here</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Library Seat Management System</h3>
+        <p class="project-tech">HTML, CSS, JavaScript, PHP, MySQL</p>
+        <div class="year">2025</div>
+        <ul class="project-list">
+          <li>Designed a system to manage library seat booking and availability efficiently.</li>
+          <li>Helps students check, reserve, and manage seats in a simple way.</li>
+          <li>
+            Deployment:
+            <a href="https://monikaniu7.github.io/Library-Seat-Booking/" target="_blank" style="color: #a5b4fc;">Click Here</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Waste Management System</h3>
+        <p class="project-tech">HTML, CSS, JavaScript, PHP, MySQL</p>
+        <div class="year">2025</div>
+        <ul class="project-list">
+          <li>Developed a system to manage waste collection, monitoring, and reporting processes.</li>
+          <li>Improves cleanliness management by organizing waste-related data efficiently.</li>
+          <li>
+            Deployment:
+            <a href="https://monikaniu7.github.io/EcoWaste/" target="_blank" style="color: #a5b4fc;">Click Here</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+  <section id="certifications">
+    <div class="container">
+      <div class="section-title">
+        <p>Certifications</p>
+        <h2>Learning & Achievements</h2>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">Samsung Innovation Campus - Noida International University</div>
+        <div class="cert-card">One Month Industrial Training Certificate - ITECHDREAMS</div>
+        <div class="cert-card">ICE Program Specialization in AI and ML - IBM</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-area">
+        <div class="section-title">
+          <p>Contact</p>
+          <h2>Let’s Connect</h2>
+        </div>
+        <p class="muted">
+          I am looking for opportunities to grow as an IT professional and contribute to impactful projects.
+        </p>
+
+        <div class="contact-grid" style="margin-top: 24px;">
+          <div class="contact-box">
+            <p class="muted">Phone</p>
+            <h3 style="margin-top: 10px;">+91-6207949498</h3>
+          </div>
+          <div class="contact-box">
+            <p class="muted">Email</p>
+            <h3 style="margin-top: 10px; word-break: break-word;">monikakumari16092002@gmail.com</h3>
+          </div>
+          <div class="contact-box">
+            <p class="muted">LinkedIn</p>
+            <h3 style="margin-top: 10px;" class="linkedin-link"><a href="https://www.linkedin.com/in/monika-kumari-aa5a96393?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn Profile</a></h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const skills = [
+      {
+        title: "Programming",
+        category: "Core",
+        items: ["Python", "Java", "C", "C++", "JavaScript", "SQL"],
+        desc: "Strong base in programming languages used for development and problem solving."
+      },
+      {
+        title: "Web Development",
+        category: "Frontend",
+        items: ["HTML", "CSS", "React", "JavaScript"],
+        desc: "Building responsive and user-friendly interfaces for modern web applications."
+      },
+      {
+        title: "Database & Backend",
+        category: "Backend",
+        items: ["MySQL", "MongoDB", "DBMS", "ASP.Net Framework"],
+        desc: "Working with data storage, retrieval, database concepts, and backend support."
+      },
+      {
+        title: "CS Fundamentals",
+        category: "Core",
+        items: ["OOP Concepts", "Software Engineering", "DBMS"],
+        desc: "Understanding core computer science concepts for structured software development."
+      },
+      {
+        title: "Developer Tools",
+        category: "Tools",
+        items: ["GitHub", "Oracle", "VS Code", "PyCharm", "IntelliJ", "Visual Studio"],
+        desc: "Using industry tools and IDEs for coding, version control, and development workflows."
+      }
+    ];
+
+    const skillsContainer = document.getElementById('skillsContainer');
+
+    function renderSkills(category) {
+      skillsContainer.innerHTML = '';
+      const filtered = category === 'All' ? skills : skills.filter(skill => skill.category === category);
+
+      filtered.forEach(skill => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>${skill.title}</h3>
+          <div class="category-badge">${skill.category}</div>
+          <p style="margin-top: 14px;">${skill.desc}</p>
+          <div class="skill-tags">
+            ${skill.items.map(item => `<span>${item}</span>`).join('')}
+          </div>
+        `;
+        skillsContainer.appendChild(card);
+      });
+    }
+
+    function filterSkills(category) {
+      renderSkills(category);
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        scrollToSection(btn.dataset.target);
+      });
+    });
+
+    renderSkills('All');
+  </script>
+</body>
+</html>
